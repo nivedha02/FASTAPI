@@ -37,7 +37,7 @@ FastAPI (Python code)
 SQLAlchemy (ORM)
         |
         v
-Psycopg2 (Database driver)
+Psycopg2 (prosgres Database driver)
         |
         v
 PostgreSQL (Database server)
@@ -46,7 +46,8 @@ PostgreSQL (Database server)
      pgAdmin
  (Manage and view data)
 ```
-
+We send our FastAPI request using regular python code.ORM's talk to DB in SQL as DB understands SQL alone with the help of psycopg.
+But SQLALCHEMY does no sql so we need postgres bd driver that is psycopg2 to talk to db.
 ## 2. Traditional method — Using SQL directly
 
 Suppose we have a `students` table in PostgreSQL, created using pgAdmin.
@@ -167,3 +168,29 @@ Final takeaway:
 Traditional approach: Python + Psycopg2 + manually written SQL.
 ORM approach: Python + SQLAlchemy + Psycopg2, where SQLAlchemy generates SQL 
 Important: ORM does not eliminate SQL. It reduces the need to write SQL manually. PostgreSQL still executes SQL behind the scenes.
+
+What can ORMs do?
+Insted of manually defeining tables in postgres, we can define our tables as python models.
+Queries can be used exclusively through python code. No SQL is necessary.
+
+```
+class Post(Base):
+    __tablename__= "posts2"
+    id = Column(Integer,primary_key=True,nullable=False)
+    title= Column(String,nullable=False)
+    content= Column(String,nullable=False)
+    published= Column(Boolean,default=True,nullable=False)
+```
+
+```
+db.query(models.Post).Filter(models.Post.id == id).first()
+```
+### SQLALCHEMY:
+![alt text](image.png)
+
+There are couple of ORM's the popular amoung python world is SQLALCHEMY
+
+*Sqlaclchemy is one of the most popular python ORMs
+*It is a standalone library and has no association with FASTAPI.It can be used with any other python web frameworks or any python based application.
+pgadmin admin password - 12345
+server password - 12345678

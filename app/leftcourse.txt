@@ -1,0 +1,8 @@
+29.11.26
+--Learnt to created table with SQLAlchemy and able to see created table in postgresdb, and added data rows (29.11.25)
+   - Faced issues with timestamp import fixed with using SQLAlchemy own DateTime datatype
+   - Completed till complete_at column setup
+   start from 5.14.22
+
+5 hrs completed
+Start with Alchemic setup
