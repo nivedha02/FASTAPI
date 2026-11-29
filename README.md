@@ -186,8 +186,6 @@ class Post(Base):
 db.query(models.Post).Filter(models.Post.id == id).first()
 ```
 ### SQLALCHEMY:
-![alt text](image.png)
-
 There are couple of ORM's the popular amoung python world is SQLALCHEMY
 
 *Sqlaclchemy is one of the most popular python ORMs
